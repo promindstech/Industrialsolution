@@ -1,0 +1,32 @@
+node_modules
+dist
+build
+
+# Environment files — never commit real secrets. Keep the .env.example files.
+.env
+.env.*
+!.env.example
+
+# Local credentials and private keys
+.npmrc
+.netrc
+.aws/
+.ssh/
+credentials.json
+credentials.*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Cloudflare / Wrangler
+.wrangler
+.dev.vars
+.dev.vars.*
+
+# Test output, logs, and OS files
+coverage/
+*.log
+.DS_Store
+Thumbs.db
