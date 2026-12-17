@@ -56,9 +56,12 @@ the real domain.
 | Services, process steps, industries, why-us | `client/src/data/services.js` |
 | FAQ | `client/src/data/faq.js` |
 | Colours | `:root` in `client/src/styles.css` |
-| Photos (WebP) | `client/public/images/` |
+| Product photos, including client-branded local copies | `client/public/images/products/` |
+| Other photos (WebP) | `client/public/images/` |
 | Videos and their poster images | `client/public/videos/` (used in `HeroSection.jsx` and `VideoShowcase.jsx`) |
 | Fonts (Sora for headings, Plus Jakarta Sans for text) | `client/index.html` and `--font`, `--font-head` in `styles.css` |
+
+Product photos carrying the reference supplier's AGTEK branding are stored locally with the supplied Industrial Solutions logo replacing that mark.
 
 ## Honesty rules built in
 - No invented specs, prices, certifications or clients. Cards show "Specifications available on request".
@@ -70,7 +73,7 @@ the real domain.
 - `WhatsApp_Image..._7_20_28_PM.jpeg` ("Hydraulic Trainer System Model HTR-200") carries an AI-generator watermark, so it is not a real product photo and the model number is not verified.
 - `WhatsApp_Image..._9_39_23_PM.jpeg` is a small catalogue-style image whose origin is unclear.
 - `WhatsApp_Image..._9_36_24_PM.jpeg` (Industrial Solutions flyer) uses generic imagery. Its QR code was not verified, so it is not reproduced.
-- The two different videos you sent (the third is a duplicate) ARE now on the Home page, compressed for web (about 5-6 MB each; they only download when played, and the short hero preview loop is about 1 MB).
+- The Home page video showcase uses `company-walkthrough.mp4` (~35 MB) and `iti-lab-walkthrough.mp4` (~30 MB), with poster images extracted from the supplied videos. They load only when played; the short hero preview loop remains about 1 MB.
 Use any of these only if the client confirms they are genuine and approved.
 
 ## Animations

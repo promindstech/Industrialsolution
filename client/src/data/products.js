@@ -291,7 +291,7 @@ export const PRODUCTS = [
   {
     id: 'solar-technician-pyranometer',
     category: 'iti-solar-technician',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_pyranometer-1.png',
+    image: IMG + 'products/solar-technician-pyranometer.webp',
     name: 'Pyranometer',
     overview: 'An instrument used to measure incoming solar irradiance over a surface.',
     details: ['Confirm sensor range and output type with supplier'],
@@ -299,7 +299,7 @@ export const PRODUCTS = [
   {
     id: 'solar-technician-pyrheliometer',
     category: 'iti-solar-technician',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_dr30-d1-pyrheliometer-1webxlv1802crop-1.jpg',
+    image: IMG + 'products/solar-technician-pyrheliometer.webp',
     name: 'Pyrheliometer',
     overview: 'An instrument for measuring direct solar irradiance.',
     details: ['Confirm sensor range and tracking arrangement with supplier'],
@@ -307,7 +307,7 @@ export const PRODUCTS = [
   {
     id: 'solar-technician-sunshine-recorder',
     category: 'iti-solar-technician',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_screenshot_36-gh6m7jwo4u-transformed-1.png',
+    image: IMG + 'products/solar-technician-sunshine-recorder.webp',
     name: 'Sunshine Recorder',
     overview: 'A recording instrument used to measure the duration of bright sunshine.',
     details: ['Confirm recorder type and accessories with supplier'],
@@ -315,7 +315,7 @@ export const PRODUCTS = [
   {
     id: 'solar-technician-weather-monitoring-station',
     category: 'iti-solar-technician',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_191_191_automatic-weather-station-1000x1000-1.jpg',
+    image: IMG + 'products/solar-technician-weather-monitoring-station.webp',
     name: 'Weather Monitoring Station',
     overview: 'A weather station for recording environmental readings used in solar resource monitoring.',
     details: ['Listed measurements include sunshine, wind, temperature and rainfall', 'Software included: confirm with supplier'],
@@ -347,7 +347,7 @@ export const PRODUCTS = [
   {
     id: 'diesel-arbor-press-2-ton',
     category: 'iti-diesel-mechanic-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_arbor-hand-press-1000x1000-1.jpg',
+    image: IMG + 'products/diesel-arbor-press-2-ton.webp',
     name: 'Hand-Operated Arbor Press, 2 Ton',
     overview: 'A hand-operated arbor press for workshop pressing and fitting operations.',
     details: ['Capacity: 2 ton'],
@@ -355,7 +355,7 @@ export const PRODUCTS = [
   {
     id: 'diesel-engine-smokemeter',
     category: 'iti-diesel-mechanic-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_netel-npm-sm-111b-diesel-puc-smoke-meter-1000x1000-1.jpg',
+    image: IMG + 'products/diesel-engine-smokemeter.webp',
     name: 'Automotive Diesel Engine Smokemeter',
     overview: 'A smokemeter for demonstrating and checking exhaust smoke from diesel engines.',
     details: ['Application: diesel engine exhaust testing'],
@@ -363,7 +363,7 @@ export const PRODUCTS = [
   {
     id: 'diesel-bench-lever-shears',
     category: 'iti-diesel-mechanic-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_hand-operated-shearing-machines-500x500-1.jpg',
+    image: IMG + 'products/diesel-bench-lever-shears.webp',
     name: 'Bench Lever Shears',
     overview: 'Bench-mounted lever shears for workshop cutting tasks.',
     details: ['Blade length: 250 mm', 'Listed cutting thickness: 3 mm'],
@@ -371,7 +371,7 @@ export const PRODUCTS = [
   {
     id: 'diesel-crdi-engine-assembly-training-stand',
     category: 'iti-diesel-mechanic-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_191_191_hf03d630446f84a03b4c293f47ce75e12o.jpg_960x960-1.jpg',
+    image: IMG + 'products/diesel-crdi-engine-assembly-training-stand.webp',
     name: 'CRDI Four-Stroke Diesel Engine Assembly Stand',
     overview: 'A training setup for dismantling and assembling a four-stroke CRDI diesel engine.',
     details: ['Engine type: four-stroke CRDI', 'Stand: swivelling type'],
@@ -379,7 +379,7 @@ export const PRODUCTS = [
   {
     id: 'diesel-running-engine-stationary',
     category: 'iti-diesel-mechanic-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_h363c0be4e3c64192832ab73bc3cb93b5s.jpg_960x960-1.jpg',
+    image: IMG + 'products/diesel-running-engine-stationary.webp',
     name: 'Stationary Diesel Engine in Running Condition',
     overview: 'A stationary running engine setup for observing diesel engine operation during training.',
     details: ['Configuration: stationary running-condition unit'],
@@ -395,7 +395,7 @@ export const PRODUCTS = [
   {
     id: 'diesel-gas-welding-table',
     category: 'iti-diesel-mechanic-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_gas-welding-table-with-fire-bricks-250x250-1.jpg',
+    image: IMG + 'products/diesel-gas-welding-table.webp',
     name: 'Gas Welding Table',
     overview: 'A welding table for gas welding practice and workshop setup.',
     details: ['Dimensions listed: 1220 × 760 mm'],
@@ -443,7 +443,7 @@ export const PRODUCTS = [
   {
     id: 'refrigeration-evacuation-charging-station',
     category: 'refrigeration-air-conditioning-mechanic',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_evacuating-and-refrigerant-charging-station-1.png',
+    image: IMG + 'products/refrigeration-evacuation-charging-station.webp',
     name: 'Evacuation and Refrigerant Charging Station',
     overview: 'A station for evacuation and refrigerant charging exercises in refrigeration servicing.',
     details: ['Confirm gauges, hoses and refrigerant compatibility with supplier'],
@@ -475,7 +475,7 @@ export const PRODUCTS = [
   {
     id: 'welder-chipping-hammer',
     category: 'iti-welder-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_219oabm1rl-1.jpg',
+    image: IMG + 'products/welder-chipping-hammer.webp',
     name: 'Chipping Hammer with Metal Handle',
     overview: 'A chipping hammer for removing slag after welding.',
     details: ['Weight listed: 250 g'],
@@ -491,7 +491,7 @@ export const PRODUCTS = [
   {
     id: 'welder-tip-cleaner',
     category: 'iti-welder-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_51o5t2xiqpl._sl1001_-1.jpg',
+    image: IMG + 'products/welder-tip-cleaner.webp',
     name: 'Welding Tip Cleaner',
     overview: 'A tip cleaner for routine cleaning of welding torch tips.',
     details: ['Confirm compatible torch types with supplier'],
@@ -499,7 +499,7 @@ export const PRODUCTS = [
   {
     id: 'welder-spindle-key',
     category: 'iti-welder-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_314asbayyyl-1.jpg',
+    image: IMG + 'products/welder-spindle-key.webp',
     name: 'Spindle Key',
     overview: 'A spindle key listed for welding workshop equipment.',
     details: ['Confirm size and compatible equipment with supplier'],
@@ -507,7 +507,7 @@ export const PRODUCTS = [
   {
     id: 'welder-number-punch-6mm',
     category: 'iti-welder-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_4178zwsc9hl-1.jpg',
+    image: IMG + 'products/welder-number-punch-6mm.webp',
     name: 'Number Punch Set, 6 mm',
     overview: 'A number punch set for marking metal parts during workshop work.',
     details: ['Character height listed: 6 mm'],
@@ -539,7 +539,7 @@ export const PRODUCTS = [
   {
     id: 'fitter-compressor-unit-24l',
     category: 'iti-fitter-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_scom40-1.jpg',
+    image: IMG + 'products/fitter-compressor-unit-24l.webp',
     name: 'Compressor Unit, 24 Litre',
     overview: 'A compact compressor unit for workshop air supply and pneumatic exercises.',
     details: ['Tank capacity listed: 24 L'],
@@ -547,7 +547,7 @@ export const PRODUCTS = [
   {
     id: 'fitter-straight-edge-steel',
     category: 'iti-fitter-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_straight-edge-steel-300-mm-or-above-1.jpg',
+    image: IMG + 'products/fitter-straight-edge-steel.webp',
     name: 'Steel Straight Edge, 300 mm or Above',
     overview: 'A steel straight edge for checking flatness and alignment during fitting work.',
     details: ['Length listed: 300 mm or above'],
@@ -563,7 +563,7 @@ export const PRODUCTS = [
   {
     id: 'fitter-stud-extractor-set',
     category: 'iti-fitter-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_61ujbai27gl._sl1500_-1.jpg',
+    image: IMG + 'products/fitter-stud-extractor-set.webp',
     name: 'Stud Extractor Set, 8 Pieces',
     overview: 'A set of stud extractors for removing damaged or seized studs.',
     details: ['Set size: 8 pieces'],
@@ -571,7 +571,7 @@ export const PRODUCTS = [
   {
     id: 'fitter-combination-set-300mm',
     category: 'iti-fitter-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_combination-set-300-mm-1.jpg',
+    image: IMG + 'products/fitter-combination-set-300mm.webp',
     name: 'Combination Set, 300 mm',
     overview: 'A combination measuring and marking set for fitter workshop exercises.',
     details: ['Length listed: 300 mm'],
@@ -595,7 +595,7 @@ export const PRODUCTS = [
   {
     id: 'civil-surveying-marking-tools',
     category: 'iti-draughtsman-civil-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_steel-arrow-woode-1.png',
+    image: IMG + 'products/civil-surveying-marking-tools.webp',
     name: 'Steel Arrows, Wooden Pegs, Mallet and Hammer',
     overview: 'A set of marking and setting-out tools for land surveying practice.',
     details: ['Includes steel arrows, wooden pegs, a wooden mallet and a hammer'],
@@ -603,7 +603,7 @@ export const PRODUCTS = [
   {
     id: 'civil-prismatic-compass-110mm',
     category: 'iti-draughtsman-civil-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_prismatic-compass-with-stand-110-mm-dia.-1.jpg',
+    image: IMG + 'products/civil-prismatic-compass-110mm.webp',
     name: 'Prismatic Compass with Stand, 110 mm',
     overview: 'A prismatic compass and stand for compass surveying exercises.',
     details: ['Compass diameter: 110 mm'],
@@ -611,7 +611,7 @@ export const PRODUCTS = [
   {
     id: 'civil-plane-table-set',
     category: 'iti-draughtsman-civil-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_plane-table-with-stand-with-accessories-1.jpg',
+    image: IMG + 'products/civil-plane-table-set.webp',
     name: 'Plane Table with Stand and Accessories',
     overview: 'A plane table setup for field plotting and surveying instruction.',
     details: ['Accessories listed: alidade, trough compass and spirit level'],
@@ -619,7 +619,7 @@ export const PRODUCTS = [
   {
     id: 'civil-telescopic-alidade',
     category: 'iti-draughtsman-civil-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_telescopic-alidade-1.jpg',
+    image: IMG + 'products/civil-telescopic-alidade.webp',
     name: 'Telescopic Alidade',
     overview: 'A telescopic alidade for sighting and plotting during plane-table surveys.',
     details: ['Confirm magnification and supplied accessories with supplier'],
@@ -627,7 +627,7 @@ export const PRODUCTS = [
   {
     id: 'civil-dumpy-level-set',
     category: 'iti-draughtsman-civil-tools',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_magnetic-dampening-system-1.jpg',
+    image: IMG + 'products/civil-dumpy-level-set.webp',
     name: 'Dumpy Level with Accessories',
     overview: 'A dumpy level set for levelling and elevation measurement practice.',
     details: ['Accessories included: confirm with supplier'],
@@ -643,7 +643,7 @@ export const PRODUCTS = [
   {
     id: 'sewing-seam-ripper',
     category: 'iti-sewing-technology',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_seam-ripper-1.jpg',
+    image: IMG + 'products/sewing-seam-ripper.webp',
     name: 'Seam Ripper',
     overview: 'A hand tool for removing stitches and opening seams during garment work.',
     details: ['Confirm handle and blade details with supplier'],
@@ -651,7 +651,7 @@ export const PRODUCTS = [
   {
     id: 'sewing-thimble',
     category: 'iti-sewing-technology',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_thimble-1.jpg',
+    image: IMG + 'products/sewing-thimble.webp',
     name: 'Sewing Thimble',
     overview: 'A protective thimble for guiding a hand-sewing needle through fabric.',
     details: ['Confirm size and material with supplier'],
@@ -659,7 +659,7 @@ export const PRODUCTS = [
   {
     id: 'sewing-tailors-triangular-card-scale',
     category: 'iti-sewing-technology',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_tailors-card-scale-triangular-1.jpg',
+    image: IMG + 'products/sewing-tailors-triangular-card-scale.webp',
     name: "Tailor's Triangular Card Scale",
     overview: 'A triangular scale for measuring and marking garment patterns.',
     details: ['Type listed: triangular card scale'],
@@ -667,7 +667,7 @@ export const PRODUCTS = [
   {
     id: 'sewing-tailors-plastic-square',
     category: 'iti-sewing-technology',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_tailors-square-plastic-1.jpg',
+    image: IMG + 'products/sewing-tailors-plastic-square.webp',
     name: "Tailor's Square, Plastic",
     overview: "A plastic tailor's square for measuring and checking right angles in pattern work.",
     details: ['Material listed: plastic'],
@@ -675,7 +675,7 @@ export const PRODUCTS = [
   {
     id: 'sewing-french-curve-set',
     category: 'iti-sewing-technology',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_french-curve-1.jpg',
+    image: IMG + 'products/sewing-french-curve-set.webp',
     name: 'French Curve Set, Three Pieces',
     overview: 'A set of French curves for drawing smooth garment pattern lines.',
     details: ['Set size: 3 pieces'],
@@ -691,7 +691,7 @@ export const PRODUCTS = [
   {
     id: 'sewing-single-needle-lockstitch-machine',
     category: 'iti-sewing-technology',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_191_191_sewing-machine-single-needle-lock-stitch-industrial-model-1.jpg',
+    image: IMG + 'products/sewing-single-needle-lockstitch-machine.webp',
     name: 'Industrial Single-Needle Lockstitch Sewing Machine',
     overview: 'An industrial single-needle machine for lockstitch sewing practice.',
     details: ['Machine type: single needle', 'Stitch type: lockstitch'],
@@ -699,7 +699,7 @@ export const PRODUCTS = [
   {
     id: 'sewing-overlock-machine-3-thread',
     category: 'iti-sewing-technology',
-    image: 'https://ititoolssupplier.com/uploaded_files/thumb_cache/thumb_400_400_over-lock-machine-3-thread-1.png',
+    image: IMG + 'products/sewing-overlock-machine-3-thread.webp',
     name: 'Three-Thread Overlock Machine',
     overview: 'An overlock machine for seam finishing and garment construction exercises.',
     details: ['Thread configuration: 3 thread'],
