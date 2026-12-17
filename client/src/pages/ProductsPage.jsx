@@ -11,14 +11,14 @@ import { PAGE_PROCESS } from '../data/services.js';
 
 export default function ProductsPage() {
   useMeta({
-    title: 'Products & Works | Industrial Solutions',
-    description: 'Full catalogue of hydraulic and pneumatic trainers, electrical machines, motor-generator sets, control panels and laboratory equipment, with photographs of completed installations.',
+    title: 'ITI Trade Tools & Equipment Catalogue | Industrial Solutions',
+    description: 'Browse tools and training equipment across ITI trade categories, engineering labs and industrial workshops.',
   });
 
   return (
     <>
-      <PageHero crumb="Products" title="Products & Works"
-        text="Our full range of training and laboratory equipment, with photographs of completed installations. Specifications are available on request."
+      <PageHero crumb="Products" title="ITI Trade Tools & Equipment"
+        text="Browse equipment by trade, search product details and explore our engineering laboratory range. Contact us for availability and specifications."
         image="/images/generator-trainer-row-laboratory.webp"
         alt="Row of generator and motor-generator trainers installed in a laboratory">
         <Link to="/#enquiry" className="btn btn--primary">Request a Quote</Link>
@@ -28,7 +28,7 @@ export default function ProductsPage() {
       {/* full catalogue with filter + search */}
       <section id="catalogue" className="section">
         <div className="container">
-          <SectionHeading title="Product Catalogue" intro="Filter by category or search by component name. Click a photo to enlarge it. Specifications are available on request." />
+          <SectionHeading title="Browse the Catalogue" intro="Choose a trade or search by product name and details. Select a product photo to enlarge it." />
           <ProductGrid />
         </div>
       </section>

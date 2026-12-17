@@ -1,4 +1,4 @@
-const ITEMS = ['Hydraulic Trainers', 'Pneumatic Kits', 'Electrical Machines', 'Motor-Generator Sets', 'Control Panels', 'ITI Lab Setups', 'Installation', 'Testing & Commissioning', 'Technical Support'];
+const ITEMS = ['ITI Trade Equipment', 'Electrician Tools', 'Solar Technician Tools', 'Diesel Mechanic Equipment', 'Welding Tools', 'Fitter Workshop Machines', 'Surveying Instruments', 'Refrigeration Training', 'Lab Setup & Support'];
 
 export default function Marquee() {
   const row = (hidden) => (

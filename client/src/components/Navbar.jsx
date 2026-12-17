@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        <Logo light />
+        <Logo />
         <nav id="site-nav" className={`navbar__nav ${open ? 'is-open' : ''}`} aria-label="Primary">
           <div className="navpill">
             {NAV_LINKS.map((l) => (

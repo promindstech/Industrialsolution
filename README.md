@@ -62,6 +62,7 @@ the real domain.
 
 ## Honesty rules built in
 - No invented specs, prices, certifications or clients. Cards show "Specifications available on request".
+- Product prices are not displayed. Unconfirmed product details are marked for supplier confirmation.
 - The enquiry form shows "received" only after the server confirms it saved the enquiry. If the server is unreachable it shows an error and offers WhatsApp.
 - "Send via WhatsApp" opens a prefilled chat to 918951272366; every product card has its own prefilled WhatsApp link.
 
@@ -78,13 +79,12 @@ Hero entrance, drifting grid and glow, scrolling category strip, scroll progress
 ## Colour palette
 | Use | Colour |
 |---|---|
-| Backgrounds, headings, header, footer | Navy `#0B1F33` |
-| Buttons, active menu item, highlights | Teal `#16B8A6` (text on it: `#06222A`) |
-| Links and small accents | Blue `#155EEF` |
-| Light sections | `#F4F7FA` |
-| Body text / muted text | `#172B3A` / `#64748B` |
-| Glow effects in the dark timeline and orb sections only | Amber `#FF9A4D` |
-Change them in `client/src/styles.css` (`:root`).
+| Dark surfaces, headings, footer | Forest `#172923` |
+| Buttons, category highlights | Amber `#E8AD51` |
+| Links and small accents | Green `#46685A` |
+| Light sections | `#F5F4EE` |
+| Body text / muted text | `#26352E` / `#64736A` |
+Change them in the final theme rules in `client/src/styles.css`.
 
 ## Notes
 - Menu: Home, About Us, Services, Works (plus the Request a Quote button). Edit in `client/src/config/site.js` (`NAV_LINKS`).

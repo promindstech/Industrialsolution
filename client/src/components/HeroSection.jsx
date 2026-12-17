@@ -9,14 +9,14 @@ export default function HeroSection() {
       <div className="hero__bg" aria-hidden="true"><span className="hero__grid" /><span className="orb orb--1" /><span className="orb orb--2" /></div>
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="eyebrow anim-in" style={{ '--d': '0ms' }}>Hubli, Karnataka &nbsp;&bull;&nbsp; Industrial Training Equipment</p>
-          <h1 className="anim-in" style={{ '--d': '100ms' }}>Complete Industrial <span className="text-accent">Training</span> &amp; Engineering Solutions</h1>
-          <p className="hero__lead anim-in" style={{ '--d': '220ms' }}>Reliable equipment supply, laboratory setup, installation, testing, and commissioning solutions for technical education and industrial applications.</p>
+          <p className="eyebrow anim-in" style={{ '--d': '0ms' }}>Hubli, Karnataka &nbsp;&bull;&nbsp; Equipment for technical education</p>
+          <h1 className="anim-in" style={{ '--d': '100ms' }}>Tools and training systems for <span className="text-accent">every trade</span></h1>
+          <p className="hero__lead anim-in" style={{ '--d': '220ms' }}>Explore workshop tools, trade equipment and engineering lab systems for ITIs, technical institutes and industry, with supply and setup support from one team.</p>
           <div className="hero__actions anim-in" style={{ '--d': '340ms' }}>
-            <Link to="/products" className="btn btn--primary btn--lg">Explore Our Equipment</Link>
-            <Link to="/#enquiry" className="btn btn--outline-light btn--lg">Request a Quote</Link>
+            <Link to="/products" className="btn btn--primary btn--lg">Browse the Catalogue</Link>
+            <Link to="/#enquiry" className="btn btn--outline-light btn--lg">Talk to Our Team</Link>
           </div>
-          <p className="hero__trust anim-in" style={{ '--d': '460ms' }}>Equipment Supply &bull; Installation &bull; Testing &bull; Commissioning</p>
+          <p className="hero__trust anim-in" style={{ '--d': '460ms' }}>ITI Trades &bull; Engineering Labs &bull; Industrial Workshops</p>
         </div>
 
         <div className="hero__media anim-in" style={{ '--d': '300ms' }}>

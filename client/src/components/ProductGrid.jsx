@@ -16,12 +16,15 @@ export default function ProductGrid() {
     const q = query.trim().toLowerCase();
     return PRODUCTS
       .filter((p) => filter === 'all' || p.category === filter)
-      .filter((p) => !q || [p.name, p.overview, CAT_LABEL[p.category], ...p.components].join(' ').toLowerCase().includes(q))
+      .filter((p) => !q || [p.name, p.overview, CAT_LABEL[p.category], ...(p.details || []), ...(p.components || []), ...(p.applications || [])].join(' ').toLowerCase().includes(q))
       .map((p) => ({ ...p, categoryLabel: CAT_LABEL[p.category] }));
   }, [filter, query]);
 
-  const groups = CATEGORIES.map((c) => ({ ...c, items: items.filter((p) => p.category === c.id) })).filter((g) => g.items.length);
-  const lightboxImages = items.map((p) => ({ src: p.image, alt: p.alt, caption: p.name }));
+  const groups = CATEGORIES
+    .filter((c) => filter === 'all' || c.id === filter)
+    .map((c) => ({ ...c, items: items.filter((p) => p.category === c.id) }))
+    .filter((g) => !query.trim() || g.items.length);
+  const lightboxImages = items.filter((p) => p.image).map((p) => ({ src: p.image, alt: p.alt, caption: p.name }));
 
   return (
     <div>
@@ -40,7 +43,7 @@ export default function ProductGrid() {
       </div>
       <p className="catalogue-count" role="status" aria-live="polite">{items.length} {items.length === 1 ? 'item' : 'items'} shown</p>
 
-      {groups.length === 0 && (
+      {query.trim() && items.length === 0 && (
         <div className="empty">
           <p>No equipment matches your search.</p>
           <button type="button" className="btn btn--ghost" onClick={() => { setQuery(''); setFilter('all'); }}>Clear filters</button>
@@ -49,13 +52,23 @@ export default function ProductGrid() {
 
       {groups.map((g) => (
         <section key={g.id} id={`cat-${g.id}`} className="catalogue-group" aria-labelledby={`h-${g.id}`}>
-          <h3 id={`h-${g.id}`} className="catalogue-group__title">{g.name}</h3>
-          <RevealGrid className="grid grid--3">
-            {g.items.map((p) => (
-              <ProductCard key={p.id} item={p} variant="catalogue"
-                onZoom={() => setZoom(lightboxImages.findIndex((x) => x.src === p.image))} />
-            ))}
-          </RevealGrid>
+          <div className="catalogue-group__heading">
+            <div>
+              <h3 id={`h-${g.id}`} className="catalogue-group__title">{g.name}</h3>
+              {g.description && <p>{g.description}</p>}
+            </div>
+            <span>{g.items.length} {g.items.length === 1 ? 'product' : 'products'}</span>
+          </div>
+          {g.items.length ? (
+            <RevealGrid className="grid grid--3">
+              {g.items.map((p) => (
+                <ProductCard key={p.id} item={p} variant="catalogue"
+                  onZoom={p.image ? () => setZoom(lightboxImages.findIndex((x) => x.src === p.image)) : undefined} />
+              ))}
+            </RevealGrid>
+          ) : (
+            <p className="catalogue-group__empty">No individual products are listed here yet. Contact us for trade-specific availability.</p>
+          )}
         </section>
       ))}
 
