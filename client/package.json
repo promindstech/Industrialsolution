@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite",
     "dev:worker": "wrangler dev --local --port 8787",
-    "test:catalog": "node --test src/data/managedCatalog.test.js",
     "test:worker": "node --test worker/*.test.js",
     "build": "vite build",
     "preview": "vite preview",

@@ -17,7 +17,19 @@
     // their correct MIME type and are NOT replaced by index.html.
     "not_found_handling": "single-page-application"
   },
+  "d1_databases": [
+    {
+      "binding": "PRODUCTS_DB",
+      "database_name": "industrial-solutions-products",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
   "r2_buckets": [
+    {
+      "binding": "PRODUCT_IMAGES",
+      "bucket_name": "industrial-solutions-product-images"
+    },
     {
       "binding": "SITE_VIDEOS",
       "bucket_name": "industrial-solutions-site-videos"
