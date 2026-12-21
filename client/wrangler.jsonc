@@ -1,6 +1,5 @@
 {
-  // Cloudflare Worker that serves the built React site AND proxies /api/* to
-  // the Express backend, so the whole app lives on one origin.
+  // Cloudflare Worker serves the built React site and handles same-origin APIs.
   "name": "industrial-solutions",
   "compatibility_date": "2026-10-01",
 
@@ -17,5 +16,23 @@
     // Real files (e.g. /assets/*.js, /favicon.svg) are served directly with
     // their correct MIME type and are NOT replaced by index.html.
     "not_found_handling": "single-page-application"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "PRODUCTS_DB",
+      "database_name": "industrial-solutions-products",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PRODUCT_IMAGES",
+      "bucket_name": "industrial-solutions-product-images"
+    },
+    {
+      "binding": "SITE_VIDEOS",
+      "bucket_name": "industrial-solutions-site-videos"
+    }
+  ]
 }
