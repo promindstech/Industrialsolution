@@ -1,42 +1,67 @@
-# Industrial Solutions client
+# Industrial Solutions — client (Vite + React)
 
-Single-page React application built with Vite. The current project has a
-static product catalogue; it does not include an admin dashboard or product
-database.
+Single-page React app built with Vite.
 
 ## Develop
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:5173 (proxies /api to http://localhost:5000)
 ```
 
-Open <http://localhost:5173>.
-
-## Update products
-
-Edit product and category data in `src/data/products.js`. Put product images
-under `public/images/products/` and reference them with web paths such as
-`/images/products/example.webp`. Then rebuild and redeploy the site.
-
-## Build and deploy
+## Build and preview
 
 ```bash
-npm run build
+npm run build      # outputs the deployable site to ./dist
+npm run preview     # serves ./dist locally to verify the production build
 ```
 
-Upload the **contents** of `dist/` to the website's document root. Do not
-upload the source directory. The generated `dist/` contains the Apache
-rewrite file for client-side routes; configure equivalent SPA fallback
-routing if your host does not use Apache.
+## Deploy — serve `dist/`, never the source
 
-Large videos are in `public/videos/` and are included in the build. Check your
-host's per-file upload limits before deployment.
+> **This is the one rule that matters.** In development, `index.html` loads
+> `/src/main.jsx`. That JSX is only valid after Vite compiles it. If you upload
+> this folder (the source) to a static host instead of the built `dist/`, the
+> browser requests `/src/main.jsx` and the host returns it with a `text/jsx`
+> MIME type, which browsers refuse to run as a module:
+>
+> `Failed to load module script: Expected a JavaScript-or-Wasm module script
+> but the server responded with a MIME type of "text/jsx".`
+>
+> You will also get `GET /favicon.svg 404`, because the icon lives in
+> `public/favicon.svg` and only reaches the web root after a build copies
+> `public/*` into `dist/`.
+>
+> **Fix: always run `npm run build` and deploy the generated `dist/` folder.**
+> After a build, `dist/index.html` points at a compiled `/assets/*.js` bundle
+> (served as `application/javascript`) and `dist/favicon.svg` exists.
 
-## Optional Cloudflare Worker
+### Cloudflare (Workers static assets, via `wrangler.jsonc`)
 
-The repository includes an optional Worker in `worker/index.js` for server-side
-enquiry handling. The current form uses email and WhatsApp links, and the
-product catalogue does not depend on the Worker or a database. Cloudflare
-deployment requires the configuration in `wrangler.jsonc`; large MP4 assets
-may exceed some platform limits.
+```bash
+npm run deploy      # = npm run build && wrangler deploy
+```
+
+`wrangler.jsonc` serves `./dist` with SPA routing. Run `deploy` (not a bare
+`wrangler deploy`) so the build always runs first.
+
+If the Worker sends enquiries to Google Sheets, provide `SHEET_WEBHOOK_URL`
+as a Cloudflare Worker secret (`npx wrangler secret put SHEET_WEBHOOK_URL`
+from `client/`). For local Worker development, set it in `client/.dev.vars`.
+
+### Cloudflare Pages (dashboard / Git integration)
+
+Set these in the Pages project settings:
+
+- **Framework preset:** Vite
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Root directory:** `client` (if the repo root is the monorepo, not this folder)
+
+### Express (single server for API + site)
+
+From the repo root:
+
+```bash
+npm run build       # builds client/dist
+npm start           # Express serves the API and client/dist on one port
+```

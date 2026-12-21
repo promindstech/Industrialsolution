@@ -1,76 +1,94 @@
-# Industrial Solutions website
+# Industrial Solutions - Website (React + Node/Express + MongoDB)
 
-React single-page website built with Vite. Main routes are **Home** (`/`),
-**Products** (`/products`), and **About** (`/about`).
+Two pages: **Home** (`/`: hero video, equipment cards, product catalogue, videos, gallery, process timeline, enquiry form) and **About** (`/about`: who we are, services, why choose us, industries, FAQ, contact).
 
-## Current product-management setup
-
-There is **no admin product dashboard, product API, or product database** in
-the current project. Product names, descriptions, categories, and image paths
-are maintained in `client/src/data/products.js`. To change the catalogue,
-edit that file, build the site, and deploy the updated build.
-
-## Develop locally
-
+## Run it (Node 18+ required)
 ```bash
-npm --prefix client install
-npm --prefix client run dev
+# 1. install
+npm run install:all
+
+# 2. configure the backend
+cp server/.env.example server/.env      # then edit MONGODB_URI and ADMIN_TOKEN
+
+# 3. start MongoDB (local) or use a MongoDB Atlas connection string in MONGODB_URI
+
+# 4. two terminals
+npm run dev:server     # API on http://localhost:5000
+npm run dev:client     # site on http://localhost:5173
+```
+Open http://localhost:5173. Enquiries submitted in the form on the Home page (`/#enquiry`) are saved in MongoDB (collection `enquiries`).
+
+Read saved enquiries:
+```bash
+curl -H "x-admin-token: YOUR_ADMIN_TOKEN" http://localhost:5000/api/enquiries
 ```
 
-Open <http://localhost:5173>.
+## Production
 
-## Build and publish
+Full, step-by-step deployment (Cloudflare + Node host + MongoDB Atlas) is in
+**[DEPLOYMENT.md](./DEPLOYMENT.md)**. Two supported shapes:
 
+**A. Cloudflare Worker (recommended) — frontend on Cloudflare's edge, Express on a Node host, same origin.**
 ```bash
-npm --prefix client run build
+cd client
+npx wrangler secret put API_ORIGIN   # your deployed Express origin
+npm run deploy                        # vite build && wrangler deploy
+```
+The Worker (`client/worker/index.js`) serves the built site and proxies `/api/*`
+to Express, so the browser stays on one origin and there is no CORS.
+
+**B. Single Node server — Express serves the API and the built site together.**
+```bash
+npm run build     # builds client/dist
+npm start         # Express serves client/dist + /api on one port
 ```
 
-Upload the **contents** of `client/dist/` to the website's document root. Do
-not upload the source folder. The build includes the static assets and Apache
-SPA rewrite file; for other hosts, configure equivalent fallback routing so
-direct links such as `/products` work.
+In both cases the frontend calls the API same-origin (`VITE_API_URL` empty →
+`/api`). Keep `MONGODB_URI` and `ADMIN_TOKEN` on the backend only — never as
+`VITE_` variables. Set `CLIENT_ORIGIN` (server) and `VITE_SITE_URL` (client) to
+the real domain.
 
-The large company and workshop videos are in `client/public/videos/` and are
-included in the build. Confirm that the hosting service accepts these MP4 file
-sizes before publishing.
-
-## Where to edit content
-
-| Content | Location |
+## What the client edits
+| Change | File |
 |---|---|
-| Products, categories, descriptions, and image references | `client/src/data/products.js` |
-| Product photos | `client/public/images/products/` |
-| Other photos and logos | `client/public/images/` |
-| Videos and poster images | `client/public/videos/` |
-| Contact details and navigation | `client/src/config/site.js` |
-| Services and process steps | `client/src/data/services.js` |
+| Phone, email, address, WhatsApp number, map link | `client/src/config/site.js` |
+| Products, categories, photos, gallery | `client/src/data/products.js` |
+| Services, process steps, industries, why-us | `client/src/data/services.js` |
 | FAQ | `client/src/data/faq.js` |
-| Styles and colours | `client/src/styles.css` |
+| Colours | `:root` in `client/src/styles.css` |
+| Product photos, including client-branded local copies | `client/public/images/products/` |
+| Other photos (WebP) | `client/public/images/` |
+| Videos and their poster images | `client/public/videos/` (used in `HeroSection.jsx` and `VideoShowcase.jsx`) |
+| Fonts (Sora for headings, Plus Jakarta Sans for text) | `client/index.html` and `--font`, `--font-head` in `styles.css` |
 
-Product image paths in the catalogue should be web paths such as
-`/images/products/example.webp`, not paths from a developer's computer.
+Product photos carrying the reference supplier's AGTEK branding are stored locally with the supplied Industrial Solutions logo replacing that mark.
 
-## Enquiries and optional Worker
+## Honesty rules built in
+- No invented specs, prices, certifications or clients. Cards show "Specifications available on request".
+- Product prices are not displayed. Unconfirmed product details are marked for supplier confirmation.
+- The enquiry form shows "received" only after the server confirms it saved the enquiry. If the server is unreachable it shows an error and offers WhatsApp.
+- "Send via WhatsApp" opens a prefilled chat to 918951272366; every product card has its own prefilled WhatsApp link.
 
-The current enquiry form prepares an email in the visitor's email application
-and also offers WhatsApp. It does not save enquiries to a database. The
-repository includes an optional Cloudflare Worker handler in
-`client/worker/index.js`; it is not required for editing the static product
-catalogue. Worker deployment may require separate configuration, and the large
-MP4 files may need external hosting if the chosen platform has asset-size
-limits.
+## Photos intentionally not used as product photos
+- `WhatsApp_Image..._7_20_28_PM.jpeg` ("Hydraulic Trainer System Model HTR-200") carries an AI-generator watermark, so it is not a real product photo and the model number is not verified.
+- `WhatsApp_Image..._9_39_23_PM.jpeg` is a small catalogue-style image whose origin is unclear.
+- `WhatsApp_Image..._9_36_24_PM.jpeg` (Industrial Solutions flyer) uses generic imagery. Its QR code was not verified, so it is not reproduced.
+- The Home page video showcase uses `company-walkthrough.mp4` (~35 MB) and `iti-lab-walkthrough.mp4` (~30 MB), with poster images extracted from the supplied videos. They load only when played; the short hero preview loop remains about 1 MB.
+Use any of these only if the client confirms they are genuine and approved.
 
-## Content notes
+## Animations
+Hero entrance, drifting grid and glow, scrolling category strip, scroll progress bar, staggered card reveals, animated process line, hover effects. All switch off automatically for visitors who enable "reduce motion" in their device settings.
 
-- Product prices are not displayed.
-- Do not add unconfirmed specifications, certifications, or client claims.
-- Product photos carrying the reference supplier's branding use local copies
-  with the Industrial Solutions logo.
-- Some source photos are intentionally excluded because their origin or
-  product details are unconfirmed.
+## Colour palette
+| Use | Colour |
+|---|---|
+| Dark surfaces, headings, footer | Forest `#172923` |
+| Buttons, category highlights | Amber `#E8AD51` |
+| Links and small accents | Green `#46685A` |
+| Light sections | `#F5F4EE` |
+| Body text / muted text | `#26352E` / `#64736A` |
+Change them in the final theme rules in `client/src/styles.css`.
 
-## Design
-
-The site uses Sora for headings and Plus Jakarta Sans for body text. The colour
-palette and motion styles are defined in `client/src/styles.css`; animations
-respect the visitor's reduced-motion preference.
+## Notes
+- Menu: Home, About Us, Services, Works (plus the Request a Quote button). Edit in `client/src/config/site.js` (`NAV_LINKS`).
+- Pictures are shown at their own real size; they are never stretched larger than the photo.
