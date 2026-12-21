@@ -1,62 +1,52 @@
-# Industrial Solutions - Website (React + Cloudflare Workers + D1 + R2)
+# Industrial Solutions - Website (React + Node/Express + MongoDB)
 
-Website pages include **Home** (`/`: hero video, equipment cards, product catalogue, videos, gallery, process timeline, enquiry form), **Products** (`/products`), **About** (`/about`), and the password-protected product dashboard (`/admin`).
+Two pages: **Home** (`/`: hero video, equipment cards, product catalogue, videos, gallery, process timeline, enquiry form) and **About** (`/about`: who we are, services, why choose us, industries, FAQ, contact).
 
-## Run locally
+## Run it (Node 18+ required)
 ```bash
-# Install dependencies
+# 1. install
 npm run install:all
 
-# Copy client/.dev.vars.example to client/.dev.vars and set a private admin
-# password plus a random session secret (at least 32 characters).
-# Apply the local D1 migration:
+# 2. configure the backend
+cp server/.env.example server/.env      # then edit MONGODB_URI and ADMIN_TOKEN
+
+# 3. start MongoDB (local) or use a MongoDB Atlas connection string in MONGODB_URI
+
+# 4. two terminals
+npm run dev:server     # API on http://localhost:5000
+npm run dev:client     # site on http://localhost:5173
+```
+Open http://localhost:5173. Enquiries submitted in the form on the Home page (`/#enquiry`) are saved in MongoDB (collection `enquiries`).
+
+Read saved enquiries:
+```bash
+curl -H "x-admin-token: YOUR_ADMIN_TOKEN" http://localhost:5000/api/enquiries
+```
+
+## Production
+
+Full, step-by-step deployment (Cloudflare + Node host + MongoDB Atlas) is in
+**[DEPLOYMENT.md](./DEPLOYMENT.md)**. Two supported shapes:
+
+**A. Cloudflare Worker (recommended) — frontend on Cloudflare's edge, Express on a Node host, same origin.**
+```bash
 cd client
-npx wrangler d1 migrations apply industrial-solutions-products --local
-npx wrangler r2 object put industrial-solutions-site-videos/videos/company-walkthrough.mp4 --file=media/videos/company-walkthrough.mp4 --content-type=video/mp4 --local
-npx wrangler r2 object put industrial-solutions-site-videos/videos/iti-lab-walkthrough.mp4 --file=media/videos/iti-lab-walkthrough.mp4 --content-type=video/mp4 --local
+npx wrangler secret put API_ORIGIN   # your deployed Express origin
+npm run deploy                        # vite build && wrangler deploy
+```
+The Worker (`client/worker/index.js`) serves the built site and proxies `/api/*`
+to Express, so the browser stays on one origin and there is no CORS.
+
+**B. Single Node server — Express serves the API and the built site together.**
+```bash
+npm run build     # builds client/dist
+npm start         # Express serves client/dist + /api on one port
 ```
 
-Start the Worker and Vite in separate terminals:
-```bash
-npm run dev:worker
-```
-```bash
-npm run dev
-```
-Open <http://localhost:5173>. Product administration is at `/admin`; products
-added there are stored in D1 with images in R2 and appear in the public catalogue.
-
-## Production setup
-
-The site and its API run on one Cloudflare Worker. Create the production data
-resources once:
-```bash
-cd client
-npx wrangler d1 create industrial-solutions-products
-npx wrangler r2 bucket create industrial-solutions-product-images
-npx wrangler r2 bucket create industrial-solutions-site-videos
-```
-Copy the D1 database ID printed by Wrangler into `d1_databases[0].database_id`
-in `client/wrangler.jsonc`. Set the admin credentials as Worker secrets (never
-put these in frontend variables or source files):
-```bash
-npx wrangler secret put ADMIN_PASSWORD
-npx wrangler secret put ADMIN_SESSION_SECRET
-npx wrangler r2 object put industrial-solutions-site-videos/videos/company-walkthrough.mp4 --file=media/videos/company-walkthrough.mp4 --content-type=video/mp4 --remote
-npx wrangler r2 object put industrial-solutions-site-videos/videos/iti-lab-walkthrough.mp4 --file=media/videos/iti-lab-walkthrough.mp4 --content-type=video/mp4 --remote
-npx wrangler d1 migrations apply industrial-solutions-products --remote
-npm run deploy
-```
-Choose a long, unique admin password and a random session secret of at least
-32 characters. The admin session is held in an HTTP-only, same-site cookie.
-Only JPEG, PNG, and WebP uploads up to 5 MB are accepted.
-
-The dashboard adds products to existing catalogue categories and lets the
-administrator create new categories. Find it at **Footer → Quick Links →
-Admin Dashboard** (or open `/admin`). Public catalogue data and categories are
-stored in Cloudflare D1; uploaded photos and the large homepage videos are
-stored in R2 and served through the Worker. Source videos are kept outside
-Vite's static asset directory to stay under Cloudflare's per-file asset limit.
+In both cases the frontend calls the API same-origin (`VITE_API_URL` empty →
+`/api`). Keep `MONGODB_URI` and `ADMIN_TOKEN` on the backend only — never as
+`VITE_` variables. Set `CLIENT_ORIGIN` (server) and `VITE_SITE_URL` (client) to
+the real domain.
 
 ## What the client edits
 | Change | File |
@@ -68,7 +58,7 @@ Vite's static asset directory to stay under Cloudflare's per-file asset limit.
 | Colours | `:root` in `client/src/styles.css` |
 | Product photos, including client-branded local copies | `client/public/images/products/` |
 | Other photos (WebP) | `client/public/images/` |
-| Source videos | `client/media/videos/`; posters are in `client/public/videos/` |
+| Videos and their poster images | `client/public/videos/` (used in `HeroSection.jsx` and `VideoShowcase.jsx`) |
 | Fonts (Sora for headings, Plus Jakarta Sans for text) | `client/index.html` and `--font`, `--font-head` in `styles.css` |
 
 Product photos carrying the reference supplier's AGTEK branding are stored locally with the supplied Industrial Solutions logo replacing that mark.
@@ -78,7 +68,6 @@ Product photos carrying the reference supplier's AGTEK branding are stored local
 - Product prices are not displayed. Unconfirmed product details are marked for supplier confirmation.
 - The enquiry form shows "received" only after the server confirms it saved the enquiry. If the server is unreachable it shows an error and offers WhatsApp.
 - "Send via WhatsApp" opens a prefilled chat to 918951272366; every product card has its own prefilled WhatsApp link.
-- The `/admin` dashboard requires the server-side admin password and stores products centrally so they are visible to all visitors.
 
 ## Photos intentionally not used as product photos
 - `WhatsApp_Image..._7_20_28_PM.jpeg` ("Hydraulic Trainer System Model HTR-200") carries an AI-generator watermark, so it is not a real product photo and the model number is not verified.

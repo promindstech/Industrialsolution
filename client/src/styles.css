@@ -413,37 +413,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* --- Gallery: average size (not too big) --- */
 .gallery { max-width: 1040px; margin-left: auto; margin-right: auto; gap: 18px; }
 
-/* ---- Admin product dashboard ---- */
-.admin-page { min-height: 65vh; padding: 56px 0 80px; background: var(--grey); }
-.admin-page__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
-.admin-page__header .eyebrow { margin-bottom: 10px; }
-.admin-page__header h1 { margin-bottom: 8px; }
-.admin-page__header p:last-child { color: var(--muted); }
-.admin-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 24px; align-items: start; }
-.admin-form, .admin-products { display: grid; gap: 18px; padding: 26px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
-.admin-form h2, .admin-products h2 { margin: 0; font-size: 1.25rem; }
-.admin-form label { display: grid; gap: 7px; color: var(--navy); font-size: .92rem; font-weight: 700; }
-.admin-form input:not([type="file"]), .admin-form input[type="file"], .admin-form select, .admin-form textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #b7c4d1; border-radius: var(--radius); background: #fff; color: var(--text); font: inherit; }
-.admin-form textarea { resize: vertical; }
-.admin-form input[type="file"] { padding: 8px; font-size: .86rem; }
-.admin-form__hint { color: var(--muted); font-size: .82rem; font-weight: 400; }
-.admin-form__preview { width: min(100%, 300px); max-height: 220px; object-fit: contain; border: 1px solid var(--line); border-radius: var(--radius); background: var(--grey); }
-.admin-form--login { max-width: 480px; }
-.admin-category-create { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--grey); }
-.admin-category-create__actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.admin-products ul { display: grid; gap: 12px; }
-.admin-products li { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
-.admin-products li img { width: 58px; height: 58px; border-radius: 4px; background: var(--grey); object-fit: cover; }
-.admin-products li div { display: grid; gap: 2px; min-width: 0; }
-.admin-products li strong { color: var(--navy); overflow-wrap: anywhere; }
-.admin-products li span { color: var(--muted); font-size: .82rem; }
-.admin-products > p { margin: 0; color: var(--muted); }
-.admin-message { margin: 0 0 20px; padding: 12px 16px; border: 1px solid #8fd1b0; border-radius: var(--radius); background: #e4f6ee; color: #0b5132; }
-.admin-message--error { border-color: #efa5a8; background: #fdecec; color: #7a1419; }
-@media (max-width: 760px) {
-  .admin-layout { grid-template-columns: 1fr; }
-  .admin-page__header { flex-direction: column; }
-}
 
 /* =====================================================================
    REDESIGN: pill menu, dark numbered cards, starry timeline, orb section

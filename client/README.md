@@ -6,18 +6,8 @@ Single-page React app built with Vite.
 
 ```bash
 npm install
-npm run dev:worker # run the local API at http://localhost:8787
-npm run dev        # run the site at http://localhost:5173 (proxies /api to the Worker)
+npm run dev        # http://localhost:5173 (proxies /api to http://localhost:5000)
 ```
-
-For local product administration, copy `.dev.vars.example` to `.dev.vars`, set
-an admin password and a random session secret, then apply the D1 migration:
-
-```bash
-npx wrangler d1 migrations apply industrial-solutions-products --local
-```
-
-See the repository [README](../README.md) for Cloudflare D1/R2 production setup.
 
 ## Build and preview
 
@@ -57,14 +47,21 @@ npm run deploy      # = npm run build && wrangler deploy
 If the Worker sends enquiries to Google Sheets, provide `SHEET_WEBHOOK_URL`
 as a Cloudflare Worker secret (`npx wrangler secret put SHEET_WEBHOOK_URL`
 from `client/`). For local Worker development, set it in `client/.dev.vars`.
-The original large MP4 files are kept in `media/videos/`; upload them to the
-configured R2 video bucket as shown in the repository README. Video poster
-images remain in `public/videos/` and are included in the static build.
 
 ### Cloudflare Pages (dashboard / Git integration)
 
-Cloudflare Pages can host a static build, but this admin dashboard requires
-the Cloudflare Worker configured in `wrangler.jsonc` with D1 and R2 bindings.
-Deploy with `npm run deploy` so the product API and static site run together.
+Set these in the Pages project settings:
 
-Static-only hosting will not provide the admin API or shared product storage.
+- **Framework preset:** Vite
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Root directory:** `client` (if the repo root is the monorepo, not this folder)
+
+### Express (single server for API + site)
+
+From the repo root:
+
+```bash
+npm run build       # builds client/dist
+npm start           # Express serves the API and client/dist on one port
+```

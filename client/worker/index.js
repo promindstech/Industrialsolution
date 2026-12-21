@@ -1,12 +1,10 @@
-import { handleProductApi } from './product-api.js';
-import { serveVideo } from './video-media.js';
-
 /**
  * Cloudflare Worker for the Industrial Solutions site.
  *
  *  1. Serves the built React site (client/dist) as static assets, with SPA
- *     fallback for client-side routes.
- *  2. Handles enquiry email and product catalogue/admin APIs on the same origin.
+ *     fallback for client-side routes such as /about.
+ *  2. Handles the enquiry form same-origin (no CORS): POST /api/enquiries is
+ *     emailed to you via the Brevo transactional email API.
  *
  * Worker variables (dashboard -> Settings -> Variables and secrets):
  *   BREVO_API_KEY  (Secret)   your Brevo API key  (SMTP & API -> API Keys)
@@ -14,9 +12,6 @@ import { serveVideo } from './video-media.js';
  *                             (Senders & IP -> verify a sender or your domain)
  *   BREVO_TO       (Variable) where enquiries are delivered
  *                             (defaults to indisolutions2015@gmail.com)
- *   ADMIN_PASSWORD (Secret)   password for the /admin dashboard
- *   ADMIN_SESSION_SECRET (Secret) HMAC signing secret for admin sessions
- *   PRODUCTS_DB / PRODUCT_IMAGES are Cloudflare D1 and R2 bindings.
  *
  * (Legacy fallbacks WEB3FORMS_KEY / SHEET_WEBHOOK_URL / API_ORIGIN still work
  *  if set, but Brevo takes priority.)
@@ -34,22 +29,6 @@ export default {
         : env.SHEET_WEBHOOK_URL ? 'sheet'
         : env.API_ORIGIN ? 'api' : 'none';
       return json({ ok: true, store });
-    }
-
-    if (
-      url.pathname === '/api/products' ||
-      url.pathname === '/api/categories' ||
-      url.pathname.startsWith('/api/product-images/') ||
-      url.pathname.startsWith('/api/admin/')
-    ) {
-      return handleProductApi(request, env);
-    }
-
-    if (
-      url.pathname === '/videos/company-walkthrough.mp4' ||
-      url.pathname === '/videos/iti-lab-walkthrough.mp4'
-    ) {
-      return serveVideo(request, env);
     }
 
     // ---- Enquiry -> email via Brevo ------------------------------------
@@ -143,7 +122,7 @@ export default {
     }
 
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
-      return json({ ok: false, message: 'API route is not configured.' }, 503);
+      return json({ ok: false, message: 'Enquiry service is not configured.' }, 503);
     }
 
     return env.ASSETS.fetch(request);

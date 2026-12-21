@@ -1,54 +1,26 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import ProductCard from './ProductCard.jsx';
 import Lightbox from './Lightbox.jsx';
 import Icon from './Icon.jsx';
 import RevealGrid from './RevealGrid.jsx';
 import { CATEGORIES, PRODUCTS } from '../data/products.js';
 
+const CAT_LABEL = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.name]));
+
 export default function ProductGrid() {
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [zoom, setZoom] = useState(null);
-  const [managedProducts, setManagedProducts] = useState([]);
-  const [managedCategories, setManagedCategories] = useState([]);
-  const [managedProductsError, setManagedProductsError] = useState('');
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const load = (url) => fetch(url, { cache: 'no-store', signal: controller.signal })
-      .then(async (response) => {
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.message || 'Could not load client-added products.');
-        return data;
-      });
-    Promise.all([load('/api/products'), load('/api/categories')])
-      .then(([productData, categoryData]) => {
-        if (!Array.isArray(productData.products) || !Array.isArray(categoryData.categories)) {
-          throw new Error('The catalogue service returned an invalid response.');
-        }
-        setManagedProducts(productData.products);
-        setManagedCategories(categoryData.categories);
-        setManagedProductsError('');
-      })
-      .catch((error) => {
-        if (error.name !== 'AbortError') setManagedProductsError(error.message);
-      });
-    return () => controller.abort();
-  }, []);
-
-  const allCategories = useMemo(() => [...CATEGORIES, ...managedCategories], [managedCategories]);
-  const categoryLabels = useMemo(() => Object.fromEntries(allCategories.map((item) => [item.id, item.name])), [allCategories]);
-  const allProducts = useMemo(() => [...PRODUCTS, ...managedProducts], [managedProducts]);
 
   const items = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return allProducts
+    return PRODUCTS
       .filter((p) => filter === 'all' || p.category === filter)
-      .filter((p) => !q || [p.name, p.overview, categoryLabels[p.category], ...(p.details || []), ...(p.components || []), ...(p.applications || [])].join(' ').toLowerCase().includes(q))
-      .map((p) => ({ ...p, categoryLabel: categoryLabels[p.category] }));
-  }, [allProducts, categoryLabels, filter, query]);
+      .filter((p) => !q || [p.name, p.overview, CAT_LABEL[p.category], ...(p.details || []), ...(p.components || []), ...(p.applications || [])].join(' ').toLowerCase().includes(q))
+      .map((p) => ({ ...p, categoryLabel: CAT_LABEL[p.category] }));
+  }, [filter, query]);
 
-  const groups = allCategories
+  const groups = CATEGORIES
     .filter((c) => filter === 'all' || c.id === filter)
     .map((c) => ({ ...c, items: items.filter((p) => p.category === c.id) }))
     .filter((g) => !query.trim() || g.items.length);
@@ -59,7 +31,7 @@ export default function ProductGrid() {
       <div className="catalogue-tools">
         <div className="chips" role="group" aria-label="Filter equipment by category">
           <button type="button" className={`chip ${filter === 'all' ? 'is-active' : ''}`} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>All equipment</button>
-          {allCategories.map((c) => (
+          {CATEGORIES.map((c) => (
             <button key={c.id} type="button" className={`chip ${filter === c.id ? 'is-active' : ''}`} aria-pressed={filter === c.id} onClick={() => setFilter(c.id)}>{c.name}</button>
           ))}
         </div>
@@ -70,7 +42,6 @@ export default function ProductGrid() {
         </label>
       </div>
       <p className="catalogue-count" role="status" aria-live="polite">{items.length} {items.length === 1 ? 'item' : 'items'} shown</p>
-      {managedProductsError && <p className="admin-message admin-message--error" role="status">Catalogue updates could not be loaded: {managedProductsError}</p>}
 
       {query.trim() && items.length === 0 && (
         <div className="empty">
