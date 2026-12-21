@@ -1,62 +1,41 @@
-# Industrial Solutions - Website (React + Cloudflare Workers + D1 + R2)
+# Industrial Solutions - Website (React + static catalogue)
 
-Website pages include **Home** (`/`: hero video, equipment cards, product catalogue, videos, gallery, process timeline, enquiry form), **Products** (`/products`), **About** (`/about`), and the password-protected product dashboard (`/admin`).
+Website pages include **Home** (`/`: hero video, equipment cards, product catalogue, videos, gallery, process timeline, enquiry form), **Products** (`/products`), **About** (`/about`), and the product dashboard (`/admin`).
 
 ## Run locally
 ```bash
-# Install dependencies
 npm run install:all
-
-# Copy client/.dev.vars.example to client/.dev.vars and set a private admin
-# password plus a random session secret (at least 32 characters).
-# Apply the local D1 migration:
 cd client
-npx wrangler d1 migrations apply industrial-solutions-products --local
-npx wrangler r2 object put industrial-solutions-site-videos/videos/company-walkthrough.mp4 --file=media/videos/company-walkthrough.mp4 --content-type=video/mp4 --local
-npx wrangler r2 object put industrial-solutions-site-videos/videos/iti-lab-walkthrough.mp4 --file=media/videos/iti-lab-walkthrough.mp4 --content-type=video/mp4 --local
-```
-
-Start the Worker and Vite in separate terminals:
-```bash
-npm run dev:worker
-```
-```bash
 npm run dev
 ```
-Open <http://localhost:5173>. Product administration is at `/admin`; products
-added there are stored in D1 with images in R2 and appear in the public catalogue.
 
-## Production setup
+Open <http://localhost:5173>. The dashboard at `/admin` prepares a static
+catalogue file; it does not call a product API or save directly to the live site.
 
-The site and its API run on one Cloudflare Worker. Create the production data
-resources once:
-```bash
-cd client
-npx wrangler d1 create industrial-solutions-products
-npx wrangler r2 bucket create industrial-solutions-product-images
-npx wrangler r2 bucket create industrial-solutions-site-videos
-```
-Copy the D1 database ID printed by Wrangler into `d1_databases[0].database_id`
-in `client/wrangler.jsonc`. Set the admin credentials as Worker secrets (never
-put these in frontend variables or source files):
-```bash
-npx wrangler secret put ADMIN_PASSWORD
-npx wrangler secret put ADMIN_SESSION_SECRET
-npx wrangler r2 object put industrial-solutions-site-videos/videos/company-walkthrough.mp4 --file=media/videos/company-walkthrough.mp4 --content-type=video/mp4 --remote
-npx wrangler r2 object put industrial-solutions-site-videos/videos/iti-lab-walkthrough.mp4 --file=media/videos/iti-lab-walkthrough.mp4 --content-type=video/mp4 --remote
-npx wrangler d1 migrations apply industrial-solutions-products --remote
-npm run deploy
-```
-Choose a long, unique admin password and a random session secret of at least
-32 characters. The admin session is held in an HTTP-only, same-site cookie.
-Only JPEG, PNG, and WebP uploads up to 5 MB are accepted.
+## Adding products without a backend
 
-The dashboard adds products to existing catalogue categories and lets the
-administrator create new categories. Find it at **Footer → Quick Links →
-Admin Dashboard** (or open `/admin`). Public catalogue data and categories are
-stored in Cloudflare D1; uploaded photos and the large homepage videos are
-stored in R2 and served through the Worker. Source videos are kept outside
-Vite's static asset directory to stay under Cloudflare's per-file asset limit.
+1. Open **Footer → Quick Links → Admin Dashboard** or go to `/admin`.
+2. Add products and categories. Product images are compressed and embedded in
+   the catalogue file.
+3. Select **Download catalogue file**. The browser downloads
+   `managed-catalog.json`.
+4. Upload that file to the website's `data` folder, replacing
+   `data/managed-catalog.json`. The public catalogue reads this static file;
+   no database, product API, or paid service is used.
+
+To keep an unpublished draft, import its previously downloaded
+`managed-catalog.json` before making more changes. This static dashboard has no
+server-side login: only the person with access to the hosting account can
+publish changes by uploading the file.
+
+## Optional Cloudflare Worker services
+
+The existing Worker can still handle enquiry submission and serve the large
+homepage videos from the `SITE_VIDEOS` R2 bucket. Those services are separate
+from product management. Worker deployment and R2 usage may be subject to
+Cloudflare plan limits; the static product catalogue does not require either.
+Keep source videos in `client/media/videos/` and poster images in
+`client/public/videos/`.
 
 ## What the client edits
 | Change | File |
@@ -78,7 +57,8 @@ Product photos carrying the reference supplier's AGTEK branding are stored local
 - Product prices are not displayed. Unconfirmed product details are marked for supplier confirmation.
 - The enquiry form shows "received" only after the server confirms it saved the enquiry. If the server is unreachable it shows an error and offers WhatsApp.
 - "Send via WhatsApp" opens a prefilled chat to 918951272366; every product card has its own prefilled WhatsApp link.
-- The `/admin` dashboard requires the server-side admin password and stores products centrally so they are visible to all visitors.
+- The `/admin` dashboard exports product details and compressed images as a static JSON file; a hosting administrator must upload it before changes appear to visitors.
+- Static dashboard edits are not protected by a server-side password. Hosting-account access controls who can publish updates.
 
 ## Photos intentionally not used as product photos
 - `WhatsApp_Image..._7_20_28_PM.jpeg` ("Hydraulic Trainer System Model HTR-200") carries an AI-generator watermark, so it is not a real product photo and the model number is not verified.

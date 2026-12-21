@@ -419,6 +419,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .admin-page__header .eyebrow { margin-bottom: 10px; }
 .admin-page__header h1 { margin-bottom: 8px; }
 .admin-page__header p:last-child { color: var(--muted); }
+.admin-publish-note, .admin-publish-help { margin: 0 0 20px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; color: var(--muted); line-height: 1.6; }
+.admin-publish-help { margin: 22px 0 0; }
+.admin-publish-note { border-color: #e6c77e; background: #fff8e8; color: var(--navy); }
+.admin-import { display: grid; gap: 8px; color: var(--navy); font-size: .9rem; font-weight: 700; }
+.admin-import input { width: 100%; padding: 8px; border: 1px solid #b7c4d1; border-radius: var(--radius); background: #fff; color: var(--text); font: inherit; }
 .admin-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); gap: 24px; align-items: start; }
 .admin-form, .admin-products { display: grid; gap: 18px; padding: 26px; border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
 .admin-form h2, .admin-products h2 { margin: 0; font-size: 1.25rem; }

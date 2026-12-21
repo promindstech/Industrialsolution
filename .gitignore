@@ -24,7 +24,6 @@ service-account*.json
 .wrangler
 .dev.vars
 .dev.vars.*
-!.dev.vars.example
 
 # Test output, logs, and OS files
 coverage/

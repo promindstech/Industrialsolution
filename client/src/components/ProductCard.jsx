@@ -47,11 +47,11 @@ export default function ProductCard({ item, variant = 'featured', onZoom }) {
         <div className="product-card__actions">
           {variant === 'featured' ? (
             <Link to={item.detailsTo} className="btn btn--ghost">View Details</Link>
-          ) : (
+          ) : (item.details?.length || item.components?.length || item.applications?.length) ? (
             <button type="button" className="btn btn--ghost" aria-expanded={open} aria-controls={detailsId} onClick={() => setOpen((o) => !o)}>
               {open ? 'Hide Details' : 'View Details'}
             </button>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

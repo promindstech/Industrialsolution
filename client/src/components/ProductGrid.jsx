@@ -4,6 +4,7 @@ import Lightbox from './Lightbox.jsx';
 import Icon from './Icon.jsx';
 import RevealGrid from './RevealGrid.jsx';
 import { CATEGORIES, PRODUCTS } from '../data/products.js';
+import { parseManagedCatalog } from '../data/managedCatalog.js';
 
 export default function ProductGrid() {
   const [filter, setFilter] = useState('all');
@@ -15,19 +16,14 @@ export default function ProductGrid() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const load = (url) => fetch(url, { cache: 'no-store', signal: controller.signal })
+    fetch(`/data/managed-catalog.json?v=${Date.now()}`, { cache: 'no-store', signal: controller.signal })
       .then(async (response) => {
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.message || 'Could not load client-added products.');
-        return data;
-      });
-    Promise.all([load('/api/products'), load('/api/categories')])
-      .then(([productData, categoryData]) => {
-        if (!Array.isArray(productData.products) || !Array.isArray(categoryData.categories)) {
-          throw new Error('The catalogue service returned an invalid response.');
-        }
-        setManagedProducts(productData.products);
-        setManagedCategories(categoryData.categories);
+        if (!response.ok) throw new Error('Could not load the published catalogue file.');
+        return parseManagedCatalog(await response.json());
+      })
+      .then((catalogue) => {
+        setManagedProducts(catalogue.products);
+        setManagedCategories(catalogue.categories);
         setManagedProductsError('');
       })
       .catch((error) => {
